@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine's Day 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    .heart {
+      font-size: 3rem;
+      animation: pulse 1.5s infinite;
+      margin: 1rem 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      background: #ff4d88;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 1rem;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(255, 77, 136, 0.4);
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-200%);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="floating-hearts" id="hearts"></div>
+
+    <h1>Happy Valentine's Day, Vania! 💕</h1>
+    <div class="heart">❤️</div>
+
+    <p id="message">
+      Roses are red, violets are blue,
+      Vania, I'm really lucky to have a friend like you! 🌹
+    </p>
+
+    <button onclick="changeMessage()">Click for a Surprise 💌</button>
+
+    <p style="margin-top:1.5rem;font-weight:bold;color:#ff4d88;">Will you be my Valentine? 💘</p>
+    <div>
+      <button onclick="showYes()">Yes 💖</button>
+      <button id="noBtn" onclick="showNo()" style="background:#ccc;color:#444;margin-left:0.5rem;position:relative;">No 🙈</button>
+    </div>
+
+    <p id="yesMessage" style="display:none;margin-top:1.5rem;color:#ff4d88;font-size:1.1rem;"></p>
+
+    <p style="margin-top:2rem;color:#888;font-size:0.9rem;">From, Fatima Zafar 💕</p>
+  </div>
+
+  <script>
+    const messages = [
+      "Vania, remember — I WILL MEAN IT ALWAYS.... Don't overthink, I'm here to elaborate 💌",
+      "You're one of the sweetest people I know — Happy Valentine's Day, Vania! 🍫",
+      "Sending you all the love, hugs, and good vibes today! 🤗",
+      "Thanks for being such an amazing friend — I'm so grateful for you! 💖",
+      "Hope your day is filled with smiles, snacks, and lots of love! 🥰"
+    ];
+
+    function changeMessage() {
+      const msg = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById('message').textContent = msg;
+    }
+
+    function showYes() {
+      const yesMsg = "OMG Vania 😭💖 You just made my heart do a full dramatic movie scene in slow motion. Roses are falling from the sky, violins are playing, and I'm smiling like a fool — Happy Valentine's Day, my favorite person! 💘✨";
+      const el = document.getElementById('yesMessage');
+      el.style.display = 'block';
+      el.textContent = yesMsg;
+    }
+
+    function showNo() {
+      const el = document.getElementById('yesMessage');
+      el.style.display = 'block';
+      el.textContent = "Okay okay 😌 I respect your answer... but just know you're still my Valentine in my heart anyway 💖";
+    }
+
+    const heartsContainer = document.getElementById('hearts');
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.textContent = '💗';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 500);
+
+    // Runaway No Button 😈
+    const noBtn = document.getElementById('noBtn');
+
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+  </script>
+</body>
+</html>
